@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+    <title>Build Your 10-Question Friendship Quiz — RealOnes</title>
+    <meta name="robots" content="noindex, nofollow">
+    <meta name="theme-color" content="#FAF8F5">
+    <link rel="icon"
+        href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔥</text></svg>">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Syne:wght@700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body data-page-title="page_title_create">
+    <div class="app-shell">
+        <header class="topbar">
+            <a href="index.html" class="back-link" aria-label="Back to home">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+                    stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M19 12H5"></path>
+                    <path d="m12 19-7-7 7-7"></path>
+                </svg>
+                <span data-i18n="edit_info">Edit info</span>
+            </a>
+            <div class="topbar-actions">
+                <span class="mode-pill" id="activeModeBadge">👯 Besties Mode</span>
+                <button type="button" class="lang-toggle" id="langToggleBtn">ES</button>
+            </div>
+        </header>
+
+        <div class="sticky-progress" role="region" aria-label="Quiz completion progress">
+            <div class="progress-meta">
+                <span class="progress-title" id="creatorHeading">Sofía’s Quiz</span>
+                <span class="progress-count" id="answeredCount">0 of 10 answered</span>
+            </div>
+            <div class="progress-track">
+                <div class="progress-fill" id="progressBar" style="width: 0%"></div>
+            </div>
+        </div>
+
+        <main class="builder-main">
+            <aside class="sponsor-slot sponsor-compact" aria-label="Advertisement">
+                <span class="sponsor-tag" data-i18n="sponsored">Sponsored</span>
+                <div class="ad-container">
+                    <script>
+                        atOptions = {
+                            'key': '85dd55c90b284a56c1c23337541fb639',
+                            'format': 'iframe',
+                            'height': 50,
+                            'width': 320,
+                            'params': {}
+                        };
+                    </script>
+                    <script data-cfasync="false" src="https://bicea.org/22/85dd55c90b284a56c1c23337541fb639"></script>
+                </div>
+            </aside>
+
+            <div class="builder-toolbar">
+                <p class="toolbar-hint" data-i18n="toolbar_hint">Tap your real answer for each question, or rewrite
+                    anything.</p>
+                <button type="button" class="btn-ghost" id="shuffleAllBtn">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"
+                        stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M2 18h1.4c1.3 0 2.5-.6 3.3-1.7l6.1-8.6c.7-1.1 2-1.7 3.3-1.7H22"></path>
+                        <path d="m18 2 4 4-4 4"></path>
+                        <path d="M2 6h1.9c1.5 0 2.9.9 3.6 2.2"></path>
+                        <path d="M22 18h-5.9c-1.3 0-2.6-.7-3.3-1.8l-.5-.8"></path>
+                        <path d="m18 14 4 4-4 4"></path>
+                    </svg>
+                    <span data-i18n="shuffle_all">Shuffle all</span>
+                </button>
+            </div>
+
+            <form id="quizBuilderForm" novalidate>
+                <div id="questionsContainer" class="questions-stack"></div>
+
+                <aside class="sponsor-slot" aria-label="Advertisement">
+                    <span class="sponsor-tag" data-i18n="sponsored">Sponsored</span>
+                    <div class="ad-container">
+                        <script>
+                            atOptions = {
+                                'key': '446e86b0e078e9d74e9a6e1ee699f789',
+                                'format': 'iframe',
+                                'height': 250,
+                                'width': 300,
+                                'params': {}
+                            };
+                        </script>
+                        <script data-cfasync="false" src="https://bicea.org/22/446e86b0e078e9d74e9a6e1ee699f789"></script>
+                    </div>
+                </aside>
+
+                <div class="publish-dock">
+                    <p class="form-status" id="publishError" role="alert"></p>
+                    <button type="submit" class="btn-primary" id="publishBtn">
+                        <span id="publishBtnText" data-i18n="btn_create_link">Create &amp; Get Share Link</span>
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path>
+                            <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path>
+                        </svg>
+                    </button>
+                </div>
+            </form>
+        </main>
+
+        <footer class="site-footer">
+            <nav class="footer-links" aria-label="Legal">
+                <a href="privacy.html" data-i18n="footer_privacy">Privacy</a>
+            </nav>
+            <p class="copyright">&copy; 2026 RealOnes</p>
+        </footer>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/lz-string@1.5.0/libs/lz-string.min.js"></script>
+    <script src="js/i18n.js"></script>
+    <script src="js/config.js"></script>
+    <script src="js/questions.js"></script>
+    <script src="js/create.js"></script>
+</body>
+
+</html>

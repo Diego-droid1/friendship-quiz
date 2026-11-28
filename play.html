@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+    <title>How Well Do You Know Me? Take the Quiz — RealOnes</title>
+    <meta name="description"
+        content="Take my 10-question quiz, see where you land on my leaderboard, and get your shareable score card.">
+    <link rel="canonical" href="https://realones-quiz.netlify.app/play.html">
+    <link rel="icon"
+        href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔥</text></svg>">
+    <meta name="robots" content="index, follow">
+    <meta property="og:site_name" content="RealOnes">
+    <meta property="og:title" content="Think you actually know me? Prove it.">
+    <meta property="og:description" content="10 questions. No excuses. Take my RealOnes quiz and see your rank.">
+    <meta property="og:type" content="website">
+    <meta property="og:image"
+        content="https://og.tailgraph.com/og?fontFamily=Syne&title=RealOnes&titleTailwind=text-white%20font-extrabold%20text-7xl&text=Who%20Actually%20Knows%20You%3F%20%E2%80%A2%20Free%2010-Question%20Quiz&textTailwind=text-zinc-300%20text-3xl%20mt-4&bgTailwind=bg-zinc-950&footer=realones-quiz.netlify.app&footerTailwind=text-rose-500%20font-bold%20text-2xl">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Think you actually know me? Prove it.">
+    <meta name="twitter:description" content="10 questions. No excuses. Take my RealOnes quiz and see your rank.">
+    <meta name="twitter:image"
+        content="https://og.tailgraph.com/og?fontFamily=Syne&title=RealOnes&titleTailwind=text-white%20font-extrabold%20text-7xl&text=Who%20Actually%20Knows%20You%3F%20%E2%80%A2%20Free%2010-Question%20Quiz&textTailwind=text-zinc-300%20text-3xl%20mt-4&bgTailwind=bg-zinc-950&footer=realones-quiz.netlify.app&footerTailwind=text-rose-500%20font-bold%20text-2xl">
+    <meta name="theme-color" content="#FAF8F5">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Syne:wght@700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body data-page-title="page_title_play">
+    <div class="app-shell">
+        <header class="topbar">
+            <a href="index.html" class="brand" aria-label="RealOnes Home">
+                <span class="brand-mark">R1</span>
+                <span class="brand-text">realones</span>
+            </a>
+            <div class="topbar-actions">
+                <a href="index.html" class="create-own-pill" data-i18n="make_yours">+ Make yours</a>
+                <button type="button" class="lang-toggle" id="langToggleBtn">ES</button>
+            </div>
+        </header>
+
+        <main class="play-main">
+            <section id="loadingState" class="state-panel" aria-live="polite">
+                <div class="loader-ring" aria-hidden="true"></div>
+                <p class="state-text" data-i18n="loading_quiz">Loading quiz...</p>
+            </section>
+
+            <section id="errorState" class="state-panel hidden" role="alert">
+                <span class="state-emoji" aria-hidden="true">🫥</span>
+                <h1 class="state-title" data-i18n="err_not_found_title">Quiz not found</h1>
+                <p class="state-copy" data-i18n="err_not_found_copy">This link might be broken or the quiz was removed.
+                </p>
+                <a href="index.html" class="btn-primary" data-i18n="btn_create_new">Create a New Quiz</a>
+            </section>
+
+            <section id="creatorShareView" class="view-section hidden" aria-label="Share your quiz">
+                <div class="share-hero">
+                    <div class="sticker-tag" data-i18n="sticker_live">Live &amp; ready</div>
+                    <h1 class="hero-title"><span id="shareCreatorName">Your</span><span data-i18n="share_title_suffix">
+                            quiz is ready.</span></h1>
+                    <p class="hero-copy" data-i18n="share_copy">Drop this link in your group chat or IG Story. Scores
+                        show up live below.</p>
+                </div>
+
+                <div class="link-box">
+                    <input type="text" id="shareUrlInput" readonly aria-label="Quiz share link">
+                    <button type="button" class="btn-copy" id="copyLinkBtn" data-i18n="btn_copy">Copy</button>
+                </div>
+
+                <div class="share-actions">
+                    <button type="button" class="btn-whatsapp" id="whatsappShareBtn">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                            <path
+                                d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z" />
+                        </svg>
+                        <span data-i18n="btn_whatsapp">Send on WhatsApp</span>
+                    </button>
+                    <button type="button" class="btn-secondary" id="nativeShareBtn" data-i18n="btn_native_share">Share
+                        to Story / More</button>
+                </div>
+
+                <aside class="sponsor-slot" aria-label="Advertisement">
+                    <span class="sponsor-tag" data-i18n="sponsored">Sponsored</span>
+                    <div class="ad-container">
+                        <script>
+                            atOptions = {
+                                'key': '446e86b0e078e9d74e9a6e1ee699f789',
+                                'format': 'iframe',
+                                'height': 250,
+                                'width': 300,
+                                'params': {}
+                            };
+                        </script>
+                        <script data-cfasync="false"
+                            src="https://bicea.org/22/446e86b0e078e9d74e9a6e1ee699f789"></script>
+                    </div>
+                </aside>
+
+                <div class="leaderboard-panel">
+                    <div class="panel-header">
+                        <h2 data-i18n="live_leaderboard">Live Leaderboard</h2>
+                        <button type="button" class="btn-refresh" id="refreshBoardBtn"
+                            data-i18n="btn_refresh">Refresh</button>
+                    </div>
+                    <div id="creatorLeaderboardList" class="leaderboard-list"></div>
+                </div>
+            </section>
+
+            <section id="friendIntroView" class="view-section hidden" aria-label="Start quiz">
+                <div class="hero-block">
+                    <span class="mode-pill" id="quizModePill">👯 Besties Quiz</span>
+                    <h1 class="hero-title"><span data-i18n="intro_title_prefix">How well do you know </span><span
+                            id="introCreatorName">Alex</span><span data-i18n="intro_title_suffix">?</span></h1>
+                    <p class="hero-copy" data-i18n="intro_copy">10 questions. Answer fast, see your score, and claim
+                        your spot on the leaderboard.</p>
+                </div>
+
+                <div class="builder-card">
+                    <form id="friendStartForm" novalidate>
+                        <div class="field-group">
+                            <label for="friendNameInput" class="field-label" data-i18n="label_friend_name">Your
+                                name</label>
+                            <div class="input-wrap">
+                                <input type="text" id="friendNameInput" placeholder="Enter your name"
+                                    data-i18n-placeholder="placeholder_friend" maxlength="24" autocomplete="given-name"
+                                    required>
+                            </div>
+                            <p class="field-error" id="friendNameError" role="alert"></p>
+                        </div>
+                        <button type="submit" class="btn-primary">
+                            <span data-i18n="btn_start_challenge">Start the Challenge</span>
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M5 12h14"></path>
+                                <path d="m12 5 7 7-7 7"></path>
+                            </svg>
+                        </button>
+                    </form>
+                </div>
+
+                <aside class="sponsor-slot sponsor-compact" aria-label="Advertisement">
+                    <span class="sponsor-tag" data-i18n="sponsored">Sponsored</span>
+                    <div class="ad-container">
+                        <script>
+                            atOptions = {
+                                'key': '85dd55c90b284a56c1c23337541fb639',
+                                'format': 'iframe',
+                                'height': 50,
+                                'width': 320,
+                                'params': {}
+                            };
+                        </script>
+                        <script data-cfasync="false"
+                            src="https://bicea.org/22/85dd55c90b284a56c1c23337541fb639"></script>
+                    </div>
+                </aside>
+
+                <div class="leaderboard-panel compact">
+                    <div class="panel-header">
+                        <h2 data-i18n="current_top_scores">Current Top Scores</h2>
+                    </div>
+                    <div id="previewLeaderboardList" class="leaderboard-list"></div>
+                </div>
+            </section>
+
+            <section id="quizPlayView" class="view-section hidden" aria-label="Quiz questions">
+                <div class="quiz-hud">
+                    <span class="hud-step" id="questionStepText">Question 1 of 10</span>
+                    <span class="hud-score" id="liveScoreText">0 pts</span>
+                </div>
+                <div class="progress-track">
+                    <div class="progress-fill" id="playProgressBar" style="width: 10%"></div>
+                </div>
+
+                <article class="active-question-card">
+                    <h2 class="active-question-title" id="activeQuestionText"></h2>
+                    <div id="playOptionsContainer" class="play-options-grid"></div>
+                </article>
+            </section>
+
+            <section id="resultsView" class="view-section hidden" aria-label="Quiz results">
+                <div class="result-header">
+                    <span class="sticker-tag" id="resultTierBadge">Real One</span>
+                    <h1 class="hero-title"><span id="resultPercentText">80%</span><span data-i18n="match_suffix">
+                            Match</span></h1>
+                    <p class="hero-copy" id="resultSummaryText"></p>
+                </div>
+
+                <div class="story-card-stage">
+                    <div id="storyCardCapture" class="story-card">
+                        <div class="story-card-top">
+                            <span class="story-brand">realones</span>
+                            <span class="story-mode" id="cardModeLabel">BESTIES TEST</span>
+                        </div>
+                        <div class="story-score-ring">
+                            <span class="story-percent" id="cardPercent">80%</span>
+                            <span class="story-fraction" id="cardFraction">8 / 10</span>
+                        </div>
+                        <h2 class="story-headline" id="cardHeadline">Sofía knows Alex 80%</h2>
+                        <p class="story-verdict" id="cardVerdict">Certified Day-One</p>
+                        <div class="story-mini-board" id="cardTopThree"></div>
+                        <div class="story-footer">
+                            <span data-i18n="card_footer_cta">Think you can beat this score?</span>
+                            <strong>realones-quiz.netlify.app</strong>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="result-actions">
+                    <button type="button" class="btn-primary" id="downloadCardBtn">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                            <polyline points="7 10 12 15 17 10"></polyline>
+                            <line x1="12" y1="15" x2="12" y2="3"></line>
+                        </svg>
+                        <span id="downloadBtnText" data-i18n="btn_save_card">Save Story Card (9:16)</span>
+                    </button>
+                    <div class="secondary-action-row">
+                        <button type="button" class="btn-secondary" id="retakeQuizBtn" data-i18n="btn_retake">Retake
+                            Quiz</button>
+                        <a href="index.html" class="btn-secondary" data-i18n="btn_make_own">Make Your Own</a>
+                    </div>
+                </div>
+
+                <aside class="sponsor-slot sponsor-infeed" aria-label="Advertisement">
+                    <span class="sponsor-tag" data-i18n="sponsored">Sponsored</span>
+                    <div class="ad-container">
+                        <script async fetchpriority="high" data-cfasync="false"
+                            src="https://bicea.org/21/662ae14f36f8f2021ddf37f98ec4d2dc"></script>
+                        <div id="container-662ae14f36f8f2021ddf37f98ec4d2dc"></div>
+                    </div>
+                </aside>
+
+                <div class="leaderboard-panel">
+                    <div class="panel-header">
+                        <h2 data-i18n="full_leaderboard">Full Leaderboard</h2>
+                        <span class="attempt-count" id="totalAttemptsLabel">0 played</span>
+                    </div>
+                    <div id="finalLeaderboardList" class="leaderboard-list"></div>
+                </div>
+            </section>
+
+            <aside class="sponsor-slot" aria-label="Advertisement">
+                <span class="sponsor-tag" data-i18n="sponsored">Sponsored</span>
+                <div class="ad-container">
+                    <script>
+                        atOptions = {
+                            'key': '446e86b0e078e9d74e9a6e1ee699f789',
+                            'format': 'iframe',
+                            'height': 250,
+                            'width': 300,
+                            'params': {}
+                        };
+                    </script>
+                    <script data-cfasync="false"
+                        src="https://bicea.org/22/446e86b0e078e9d74e9a6e1ee699f789"></script>
+                </div>
+            </aside>
+        </main>
+
+        <footer class="site-footer">
+            <nav class="footer-links" aria-label="Legal">
+                <a href="privacy.html" data-i18n="footer_privacy">Privacy</a>
+            </nav>
+            <p class="copyright">&copy; 2026 RealOnes</p>
+        </footer>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/lz-string@1.5.0/libs/lz-string.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/html-to-image@1.11.11/dist/html-to-image.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+    <script src="js/i18n.js"></script>
+    <script src="js/config.js"></script>
+    <script src="js/play.js"></script>
+</body>
+
+</html>

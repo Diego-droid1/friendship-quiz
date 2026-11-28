@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+    <title>Privacy Policy — RealOnes</title>
+    <meta name="robots" content="noindex, follow">
+    <meta name="theme-color" content="#FAF8F5">
+    <link rel="icon"
+        href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔥</text></svg>">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Syne:wght@700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+    <div class="app-shell">
+        <header class="topbar">
+            <a href="index.html" class="brand" aria-label="RealOnes Home">
+                <span class="brand-mark">R1</span>
+                <span class="brand-text">realones</span>
+            </a>
+            <div class="topbar-actions">
+                <a href="index.html" class="create-own-pill" id="backHomeBtn">Home</a>
+                <button type="button" class="lang-toggle" id="langToggleBtn">ES</button>
+            </div>
+        </header>
+
+        <main class="landing-main">
+            <section class="hero-block">
+                <div class="sticker-tag" id="policyTag">Updated Nov 2026</div>
+                <h1 class="hero-title" id="policyTitle">Privacy Policy</h1>
+                <p class="hero-copy" id="policyIntro">RealOnes is built to work without accounts, databases, or personal
+                    data collection.</p>
+            </section>
+
+            <section class="seo-editorial">
+                <article class="seo-card">
+                    <div class="steps-list" id="policySections"></div>
+                </article>
+            </section>
+        </main>
+
+        <footer class="site-footer">
+            <nav class="footer-links" aria-label="Legal">
+                <a href="index.html" id="footerHomeLink">RealOnes</a>
+            </nav>
+            <p class="copyright">&copy; 2026 RealOnes</p>
+        </footer>
+    </div>
+
+    <script>
+        (function () {
+            const LANG_KEY = 'ro_lang';
+            let lang = localStorage.getItem(LANG_KEY) || ((navigator.language || 'en').toLowerCase().startsWith('es') ? 'es' : 'en');
+
+            const CONTENT = {
+                en: {
+                    title: 'Privacy Policy — RealOnes',
+                    home: 'Home',
+                    tag: 'Updated Nov 2026',
+                    heading: 'Privacy Policy',
+                    intro: 'RealOnes is built to work without accounts, backend databases, or personal data collection.',
+                    sections: [
+                        {
+                            h: '1. No Server Storage or Accounts',
+                            p: 'We do not require registration, email addresses, or passwords. All quiz questions, answers, and scoreboards are encoded directly inside shareable URLs and stored locally on your own device via browser storage (localStorage and sessionStorage).'
+                        },
+                        {
+                            h: '2. Local Browser Storage',
+                            p: 'Your browser saves your language preference, created quiz IDs, and friend leaderboard scores locally so your rankings stay available when you revisit. You can clear this data anytime through your browser settings.'
+                        },
+                        {
+                            h: '3. Third-Party Advertising',
+                            p: 'We display advertisements through third-party ad networks (such as Adsterra) to keep RealOnes free. These partners may use cookies, web beacons, or non-personally identifiable device identifiers to serve and measure ads.'
+                        },
+                        {
+                            h: '4. Children’s Privacy',
+                            p: 'RealOnes is intended for general audiences and does not knowingly collect personal information from children under 13.'
+                        }
+                    ]
+                },
+                es: {
+                    title: 'Política de Privacidad — RealOnes',
+                    home: 'Inicio',
+                    tag: 'Actualizado Nov 2026',
+                    heading: 'Política de Privacidad',
+                    intro: 'RealOnes funciona sin cuentas, sin bases de datos externas y sin recopilar datos personales.',
+                    sections: [
+                        {
+                            h: '1. Sin Servidores ni Registro',
+                            p: 'No pedimos registro, correo electrónico ni contraseñas. Todas las preguntas, respuestas y puntajes se codifican directamente en los enlaces compartidos y se guardan localmente en tu propio dispositivo mediante el almacenamiento del navegador (localStorage y sessionStorage).'
+                        },
+                        {
+                            h: '2. Almacenamiento Local del Navegador',
+                            p: 'Tu navegador guarda tu preferencia de idioma, los IDs de tus quizzes y los puntajes de tus amigos de forma local para conservar tu ranking. Puedes borrar estos datos en cualquier momento desde la configuración de tu navegador.'
+                        },
+                        {
+                            h: '3. Publicidad de Terceros',
+                            p: 'Mostramos anuncios a través de redes publicitarias de terceros (como Adsterra) para mantener RealOnes gratuito. Estos proveedores pueden utilizar cookies o identificadores no personales del dispositivo para mostrar y medir anuncios.'
+                        },
+                        {
+                            h: '4. Privacidad de Menores',
+                            p: 'RealOnes está dirigido a público general y no recopila intencionalmente información personal de menores de 13 años.'
+                        }
+                    ]
+                }
+            };
+
+            function render() {
+                const pack = CONTENT[lang] || CONTENT.en;
+                document.documentElement.lang = lang;
+                document.title = pack.title;
+                document.getElementById('backHomeBtn').textContent = pack.home;
+                document.getElementById('policyTag').textContent = pack.tag;
+                document.getElementById('policyTitle').textContent = pack.heading;
+                document.getElementById('policyIntro').textContent = pack.intro;
+                document.getElementById('langToggleBtn').textContent = lang === 'en' ? 'ES' : 'EN';
+
+                const container = document.getElementById('policySections');
+                container.innerHTML = '';
+                pack.sections.forEach(function (sec) {
+                    const item = document.createElement('div');
+                    item.className = 'step-item';
+                    const h3 = document.createElement('h3');
+                    h3.textContent = sec.h;
+                    const p = document.createElement('p');
+                    p.textContent = sec.p;
+                    item.appendChild(h3);
+                    item.appendChild(p);
+                    container.appendChild(item);
+                });
+            }
+
+            document.getElementById('langToggleBtn').addEventListener('click', function () {
+                lang = lang === 'en' ? 'es' : 'en';
+                localStorage.setItem(LANG_KEY, lang);
+                render();
+            });
+
+            render();
+        })();
+    </script>
+</body>
+
+</html>
