@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 Disallow: /create.html
 
-Sitemap: https://realones.app/sitemap.xml
+Sitemap: https://realones-quiz.netlify.app/sitemap.xml
